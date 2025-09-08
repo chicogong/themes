@@ -1611,26 +1611,6 @@ body.o #typora-sidebar .ty-search-item-line {
 #typora-sidebar .file-tree-node .fa-caret-right {
   margin-left: 0 !important;
   left: 0 !important;
-  transition: transform 0.16s ease;
-}
-
-/* Rotate caret when expanded for a smoother visual cue */
-#typora-sidebar .file-tree-node.file-node-expanded > .file-node-content .fa-caret-right {
-  transform: rotate(90deg);
-}
-
-/* Smooth expand/collapse */
-#typora-sidebar .file-tree-node > .file-node-children {
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  transition: max-height 0.18s ease, opacity 0.18s ease, margin 0.18s ease;
-  will-change: max-height, opacity, margin;
-}
-
-#typora-sidebar .file-tree-node.file-node-expanded > .file-node-children {
-  max-height: 800px; /* sufficiently large to contain common trees */
-  opacity: 1;
 }
 
 /* Keep only one icon sizing/spacing definition */
