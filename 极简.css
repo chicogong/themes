@@ -1,0 +1,420 @@
+@charset "UTF-8";
+
+/*** 极简主题 for Typora ***/
+/*** 专注写作的极简主义主题 ***/
+
+/* VARIABLES */
+:root {
+  /* 极简配色 - 只用黑白灰 */
+  --minimal-black: #1C1C1C;
+  --minimal-dark: #333333;
+  --minimal-gray: #666666;
+  --minimal-light: #999999;
+  --minimal-border: #E0E0E0;
+  --minimal-bg: #F9F9F9;
+  --minimal-white: #FFFFFF;
+  
+  /* 唯一的强调色 */
+  --accent-color: #FF6B6B;
+  
+  /* 字体 */
+  --font-writing: "Avenir Next", "Helvetica Neue", -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", monospace;
+}
+
+/* BASE */
+html {
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-writing);
+  color: var(--minimal-dark);
+  background: var(--minimal-white);
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+#write {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 0 40px 100px;
+}
+
+/* HEADINGS - 极简无装饰 */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 3em;
+  margin-bottom: 1em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--minimal-black);
+  position: relative;
+  padding-left: 20px;
+}
+
+/* 极细竖线 */
+h1::before, h2::before, h3::before,
+h4::before, h5::before, h6::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  height: 1em;
+  width: 1px;
+  background: var(--minimal-border);
+}
+
+h1 {
+  font-size: 2em;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+}
+
+h1::before {
+  background: var(--minimal-black);
+  width: 2px;
+  height: 1.2em;
+}
+
+h2 {
+  font-size: 1.5em;
+  font-weight: 400;
+}
+
+h2::before {
+  background: var(--minimal-dark);
+}
+
+h3 {
+  font-size: 1.2em;
+  font-weight: 500;
+}
+
+h3::before {
+  background: var(--minimal-gray);
+}
+
+h4 {
+  font-size: 1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+h4::before {
+  background: var(--minimal-light);
+  opacity: 0.5;
+}
+
+h5 {
+  font-size: 0.9em;
+  color: var(--minimal-gray);
+  font-weight: 500;
+}
+
+h5::before {
+  display: none;
+}
+
+h6 {
+  font-size: 0.85em;
+  color: var(--minimal-light);
+  font-weight: 400;
+}
+
+h6::before {
+  display: none;
+}
+
+/* PARAGRAPHS */
+p {
+  margin: 1.5em 0;
+  line-height: 1.8;
+}
+
+/* LINKS - 极简下划线 */
+a {
+  color: var(--minimal-dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--minimal-border);
+  transition: border-color 0.2s;
+}
+
+a:hover {
+  border-bottom-color: var(--accent-color);
+}
+
+/* EMPHASIS */
+strong {
+  font-weight: 600;
+  color: var(--minimal-black);
+}
+
+em {
+  font-style: italic;
+  color: var(--minimal-gray);
+}
+
+/* LISTS */
+ul, ol {
+  margin: 1.5em 0;
+  padding-left: 2em;
+}
+
+li {
+  margin: 0.5em 0;
+  line-height: 1.8;
+}
+
+ul li::marker {
+  color: var(--minimal-border);
+  font-size: 0.8em;
+}
+
+ol li::marker {
+  color: var(--minimal-gray);
+  font-size: 0.9em;
+}
+
+/* TASK LISTS - 极简复选框 */
+.task-list-item input[type="checkbox"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--minimal-border);
+  background: white;
+  margin-right: 0.5em;
+  position: relative;
+  top: 2px;
+  transition: all 0.2s;
+}
+
+.task-list-item input[type="checkbox"]:checked {
+  background: var(--minimal-black);
+  border-color: var(--minimal-black);
+}
+
+.task-list-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  width: 4px;
+  height: 7px;
+  border: solid white;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+/* BLOCKQUOTES - 极简引用 */
+blockquote {
+  margin: 2em 0;
+  padding-left: 1em;
+  border-left: 1px solid var(--minimal-border);
+  color: var(--minimal-gray);
+  font-style: italic;
+}
+
+/* HORIZONTAL RULES - 极简分割线 */
+hr {
+  margin: 3em auto;
+  border: none;
+  width: 30%;
+  height: 1px;
+  background: var(--minimal-border);
+}
+
+/* TABLES - 极简表格 */
+table {
+  width: 100%;
+  margin: 2em 0;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 0.8em 0;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--minimal-border);
+  color: var(--minimal-black);
+}
+
+td {
+  padding: 0.8em 0;
+  border-bottom: 1px solid var(--minimal-bg);
+}
+
+tbody tr:hover {
+  background: var(--minimal-bg);
+}
+
+/* CODE - 极简代码 */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.2em 0.4em;
+  background: var(--minimal-bg);
+  color: var(--minimal-dark);
+  border-radius: 2px;
+}
+
+/* CODE BLOCKS - 极简代码块 */
+.md-fences {
+  margin: 2em 0;
+  padding: 1.5em;
+  background: var(--minimal-bg);
+  border-left: 2px solid var(--minimal-border);
+  font-size: 0.85em;
+  line-height: 1.6;
+  position: relative;
+}
+
+.md-fences::before {
+  content: "< / >";
+  position: absolute;
+  top: 0.5em;
+  right: 1em;
+  color: var(--minimal-border);
+  font-size: 0.8em;
+  font-family: var(--font-mono);
+}
+
+pre code {
+  background: transparent;
+  color: var(--minimal-dark);
+  padding: 0;
+}
+
+/* Syntax Highlighting - 极简高亮 */
+.cm-s-inner span.cm-comment { color: var(--minimal-light); font-style: italic; }
+.cm-s-inner span.cm-keyword { color: var(--minimal-black); font-weight: 600; }
+.cm-s-inner span.cm-string { color: var(--minimal-gray); }
+.cm-s-inner span.cm-number { color: var(--minimal-dark); }
+.cm-s-inner span.cm-property { color: var(--minimal-dark); }
+.cm-s-inner span.cm-variable { color: var(--minimal-gray); }
+.cm-s-inner span.cm-def { color: var(--minimal-black); }
+.cm-s-inner span.cm-atom { color: var(--minimal-dark); }
+.cm-s-inner span.cm-operator { color: var(--minimal-light); }
+.cm-s-inner span.cm-tag { color: var(--minimal-black); }
+.cm-s-inner span.cm-attribute { color: var(--minimal-gray); }
+.cm-s-inner span.cm-bracket { color: var(--minimal-light); }
+
+/* MERMAID - 极简图表 */
+.md-diagram-panel {
+  margin: 2em 0;
+  padding: 2em;
+  background: var(--minimal-bg);
+  border: 1px solid var(--minimal-border);
+}
+
+.md-mermaid .node rect,
+.md-mermaid .node circle,
+.md-mermaid .node ellipse {
+  fill: white !important;
+  stroke: var(--minimal-dark) !important;
+  stroke-width: 1px !important;
+}
+
+.md-mermaid .label {
+  color: var(--minimal-dark) !important;
+}
+
+.md-mermaid .edgePath .path {
+  stroke: var(--minimal-border) !important;
+  stroke-width: 1px !important;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+  display: block;
+  margin: 2em auto;
+  filter: grayscale(10%);
+}
+
+/* HIGHLIGHT */
+mark {
+  background: linear-gradient(to bottom, transparent 60%, var(--accent-color) 60%, var(--accent-color) 90%, transparent 90%);
+  color: var(--minimal-black);
+  padding: 0 0.2em;
+}
+
+/* FOOTNOTES */
+.footnotes {
+  margin-top: 4em;
+  padding-top: 2em;
+  border-top: 1px solid var(--minimal-border);
+  font-size: 0.85em;
+  color: var(--minimal-gray);
+}
+
+/* FOCUS MODE - 写作专注模式 */
+.on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) {
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.on-focus-mode #write .md-end-block:hover {
+  opacity: 0.6;
+}
+
+/* SIDEBAR - 极简侧边栏 */
+#typora-sidebar {
+  background: var(--minimal-bg);
+  border-right: 1px solid var(--minimal-border);
+}
+
+.file-list-item {
+  padding: 0.8em 1.2em;
+  font-size: 0.9em;
+  color: var(--minimal-gray);
+  border-left: 2px solid transparent;
+}
+
+.file-list-item:hover {
+  background: var(--minimal-white);
+  color: var(--minimal-dark);
+}
+
+.file-list-item.active {
+  background: var(--minimal-white);
+  border-left-color: var(--minimal-black);
+  color: var(--minimal-black);
+}
+
+/* SCROLLBAR - 极简滚动条 */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--minimal-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--minimal-gray);
+}
+
+/* SELECTION */
+::selection {
+  background: var(--minimal-black);
+  color: var(--minimal-white);
+}
+
+/* CURSOR */
+#write .md-focus {
+  outline: none;
+}
+
+#write .CodeMirror-focused .CodeMirror-selected {
+  background: var(--minimal-bg);
+}

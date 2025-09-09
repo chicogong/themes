@@ -1,0 +1,494 @@
+@charset "UTF-8";
+
+/*** 学术主题 for Typora ***/
+/*** LaTeX 风格的学术论文主题 ***/
+
+/* VARIABLES */
+:root {
+  /* 学术配色 */
+  --academic-primary: #1A1A1A;
+  --academic-secondary: #4A4A4A;
+  --academic-tertiary: #6A6A6A;
+  --academic-accent: #0054A6;
+  --academic-link: #003D7A;
+  
+  /* 背景色 */
+  --bg-color: #FFFFFF;
+  --bg-paper: #FFFEF9;
+  --bg-gray: #F7F7F7;
+  
+  /* 文字颜色 */
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-caption: #6A6A6A;
+  --text-footnote: #8A8A8A;
+  
+  /* 边框 */
+  --border-color: #D0D0D0;
+  --border-light: #E8E8E8;
+  
+  /* 强调色 */
+  --highlight-yellow: #FFFACD;
+  --cite-green: #2E7D32;
+  --theorem-blue: #1565C0;
+  --proof-purple: #6A1B9A;
+  
+  /* 字体 - LaTeX 风格 */
+  --font-serif: "Times New Roman", "STSong", "SimSun", serif;
+  --font-sans: "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  --font-mono: "Computer Modern Typewriter", "Courier New", monospace;
+}
+
+/* BASE */
+html {
+  font-size: 12pt;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  background: var(--bg-paper);
+  line-height: 1.6;
+  text-align: justify;
+}
+
+#write {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 2.54cm;
+  background: var(--bg-color);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-family: var(--font-sans);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-align: left;
+  position: relative;
+  padding-left: 28px;
+}
+
+/* 学术风格编号栏 */
+h1::before, h2::before, h3::before,
+h4::before, h5::before, h6::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--academic-accent);
+}
+
+/* 章节编号样式 */
+h1::after, h2::after, h3::after,
+h4::after, h5::after, h6::after {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7em;
+  color: var(--academic-accent);
+  font-weight: normal;
+}
+
+h1 {
+  font-size: 18pt;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-top: 2em;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.3em;
+}
+
+h1::before {
+  width: 3px;
+}
+
+h1::after {
+  content: "I.";
+}
+
+h2 {
+  font-size: 14pt;
+  margin-top: 1.8em;
+}
+
+h2::after {
+  content: "A.";
+}
+
+h3 {
+  font-size: 12pt;
+  font-style: italic;
+}
+
+h3::after {
+  content: "1.";
+}
+
+h4 {
+  font-size: 11pt;
+}
+
+h4::after {
+  content: "a.";
+}
+
+h5 {
+  font-size: 10pt;
+  color: var(--text-secondary);
+}
+
+h5::after {
+  content: "i.";
+}
+
+h6 {
+  font-size: 10pt;
+  color: var(--text-caption);
+  font-weight: normal;
+  font-style: italic;
+}
+
+h6::after {
+  content: "§";
+}
+
+/* PARAGRAPHS */
+p {
+  margin: 1em 0;
+  text-indent: 2em;
+  line-height: 1.8;
+}
+
+p:first-of-type,
+h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p,
+blockquote + p, ul + p, ol + p {
+  text-indent: 0;
+}
+
+/* LINKS */
+a {
+  color: var(--academic-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* CITATIONS */
+a[href^="#ref-"],
+a[href^="#cite-"] {
+  color: var(--cite-green);
+  font-weight: normal;
+  vertical-align: super;
+  font-size: 0.8em;
+}
+
+/* EMPHASIS */
+strong {
+  font-weight: bold;
+}
+
+em {
+  font-style: italic;
+}
+
+/* LISTS */
+ul, ol {
+  margin: 1em 0;
+  padding-left: 2.5em;
+}
+
+li {
+  margin: 0.3em 0;
+  line-height: 1.6;
+}
+
+/* BLOCKQUOTES - 定理/引理/推论样式 */
+blockquote {
+  margin: 1.5em 0;
+  padding: 1em 1.5em;
+  background: var(--bg-gray);
+  border-left: 3px solid var(--theorem-blue);
+  font-style: italic;
+  position: relative;
+}
+
+blockquote::before {
+  content: "Theorem.";
+  position: absolute;
+  top: 0.5em;
+  left: 1.5em;
+  font-weight: bold;
+  font-style: normal;
+  color: var(--theorem-blue);
+}
+
+/* HORIZONTAL RULES */
+hr {
+  margin: 2em auto;
+  border: none;
+  border-top: 1px solid var(--border-color);
+  width: 50%;
+}
+
+/* TABLES */
+table {
+  width: 100%;
+  margin: 2em 0;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+caption {
+  margin-bottom: 0.5em;
+  font-weight: bold;
+  text-align: center;
+}
+
+th {
+  padding: 0.5em;
+  text-align: center;
+  font-weight: bold;
+  border-top: 2px solid var(--text-primary);
+  border-bottom: 1px solid var(--text-primary);
+}
+
+td {
+  padding: 0.5em;
+  text-align: center;
+  border-bottom: 1px solid var(--border-light);
+}
+
+tbody tr:last-child td {
+  border-bottom: 2px solid var(--text-primary);
+}
+
+/* CODE */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.3em;
+  background: var(--bg-gray);
+  border: 1px solid var(--border-light);
+}
+
+/* CODE BLOCKS - 算法/伪代码样式 */
+.md-fences {
+  margin: 1.5em 0;
+  padding: 1em;
+  padding-top: 3em;
+  background: var(--bg-gray);
+  border: 1px solid var(--border-color);
+  font-size: 0.9em;
+  line-height: 1.4;
+  position: relative;
+}
+
+.md-fences::before {
+  content: "Algorithm";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5em 1em;
+  background: var(--academic-accent);
+  color: white;
+  font-family: var(--font-sans);
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+pre code {
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0;
+}
+
+/* Syntax Highlighting - 学术风格 */
+.cm-s-inner span.cm-comment { color: var(--text-caption); font-style: italic; }
+.cm-s-inner span.cm-keyword { color: var(--academic-accent); font-weight: bold; }
+.cm-s-inner span.cm-string { color: var(--cite-green); }
+.cm-s-inner span.cm-number { color: var(--theorem-blue); }
+.cm-s-inner span.cm-property { color: var(--text-primary); }
+.cm-s-inner span.cm-variable { color: var(--text-secondary); }
+.cm-s-inner span.cm-def { color: var(--proof-purple); }
+.cm-s-inner span.cm-atom { color: var(--theorem-blue); }
+.cm-s-inner span.cm-operator { color: var(--text-primary); }
+
+/* EQUATIONS */
+.md-math-block {
+  margin: 1.5em 0;
+  padding: 1em 0;
+  text-align: center;
+  position: relative;
+}
+
+.md-math-block::after {
+  content: "(1)";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-caption);
+}
+
+/* MERMAID */
+.md-diagram-panel {
+  margin: 2em 0;
+  padding: 1em;
+  background: white;
+  border: 1px solid var(--border-color);
+}
+
+.md-mermaid .node rect,
+.md-mermaid .node circle,
+.md-mermaid .node ellipse {
+  fill: white !important;
+  stroke: var(--academic-accent) !important;
+  stroke-width: 1px !important;
+}
+
+.md-mermaid .label {
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.md-mermaid .edgePath .path {
+  stroke: var(--text-secondary) !important;
+  stroke-width: 1px !important;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+  display: block;
+  margin: 1.5em auto;
+}
+
+figure {
+  margin: 2em 0;
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 0.5em;
+  font-size: 0.9em;
+  color: var(--text-caption);
+  font-style: italic;
+}
+
+/* FOOTNOTES */
+.footnotes {
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.85em;
+  color: var(--text-secondary);
+}
+
+.footnote-ref {
+  vertical-align: super;
+  font-size: 0.75em;
+  color: var(--academic-accent);
+}
+
+/* HIGHLIGHT */
+mark {
+  background: var(--highlight-yellow);
+  padding: 0 0.2em;
+}
+
+/* REFERENCES SECTION */
+.references {
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 2px solid var(--border-color);
+}
+
+.references h1,
+.references h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* SIDEBAR */
+#typora-sidebar {
+  background: var(--bg-gray);
+  border-right: 1px solid var(--border-color);
+  font-family: var(--font-sans);
+}
+
+.file-list-item {
+  padding: 0.5em 1em;
+  font-size: 0.9em;
+}
+
+.file-list-item:hover {
+  background: var(--bg-paper);
+}
+
+.file-list-item.active {
+  background: white;
+  border-left: 3px solid var(--academic-accent);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-caption);
+}
+
+/* PRINT STYLES */
+@media print {
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+  
+  #write {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  
+  h1 {
+    page-break-before: always;
+  }
+  
+  h1:first-of-type {
+    page-break-before: avoid;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  
+  p, blockquote, ul, ol {
+    orphans: 3;
+    widows: 3;
+  }
+}

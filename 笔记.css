@@ -1,0 +1,398 @@
+@charset "UTF-8";
+
+/*** 笔记主题 for Typora ***/
+/*** Notion 风格的清爽笔记主题 ***/
+
+/* VARIABLES */
+:root {
+  /* Notion 风格配色 */
+  --notion-bg: #FFFFFF;
+  --notion-bg-gray: #F7F6F3;
+  --notion-bg-brown: #F4EEEE;
+  --notion-bg-orange: #FBECDD;
+  --notion-bg-yellow: #FBF3DB;
+  --notion-bg-green: #EDF3EC;
+  --notion-bg-blue: #E7F3F8;
+  --notion-bg-purple: #F6F3F9;
+  --notion-bg-pink: #FAF1F5;
+  --notion-bg-red: #FDEBEC;
+  
+  /* 文字颜色 */
+  --text-primary: #37352F;
+  --text-secondary: #787774;
+  --text-muted: #9B9A97;
+  --text-link: #2F80ED;
+  
+  /* 边框 */
+  --border-color: #E9E9E7;
+  --border-light: #F2F1EE;
+  
+  /* 强调色 */
+  --accent-gray: #9B9A97;
+  --accent-brown: #9F6B53;
+  --accent-orange: #D9730D;
+  --accent-yellow: #DFAB01;
+  --accent-green: #0F7B6C;
+  --accent-blue: #0B6E99;
+  --accent-purple: #6940A5;
+  --accent-pink: #AD1A72;
+  --accent-red: #E03E3E;
+  
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* BASE */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--notion-bg);
+  line-height: 1.5;
+}
+
+#write {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 96px;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+  position: relative;
+  padding-left: 20px;
+}
+
+/* 彩色竖线 */
+h1::before, h2::before, h3::before,
+h4::before, h5::before, h6::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 1px;
+  opacity: 0.8;
+}
+
+h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  padding-bottom: 0.1em;
+}
+
+h1::before {
+  background: var(--accent-red);
+  width: 4px;
+}
+
+h2 {
+  font-size: 1.875em;
+  margin-top: 1.5em;
+}
+
+h2::before {
+  background: var(--accent-orange);
+}
+
+h3 {
+  font-size: 1.5em;
+}
+
+h3::before {
+  background: var(--accent-yellow);
+}
+
+h4 {
+  font-size: 1.25em;
+}
+
+h4::before {
+  background: var(--accent-green);
+}
+
+h5 {
+  font-size: 1em;
+  color: var(--text-secondary);
+}
+
+h5::before {
+  background: var(--accent-blue);
+}
+
+h6 {
+  font-size: 0.875em;
+  color: var(--text-muted);
+}
+
+h6::before {
+  background: var(--accent-purple);
+}
+
+/* PARAGRAPHS */
+p {
+  margin: 0.5em 0;
+  line-height: 1.5;
+}
+
+/* LINKS */
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(47, 128, 237, 0.3);
+  transition: all 0.2s;
+}
+
+a:hover {
+  border-bottom-color: var(--text-link);
+}
+
+/* EMPHASIS */
+strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+em {
+  font-style: italic;
+}
+
+/* LISTS */
+ul, ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+li {
+  margin: 0.25em 0;
+}
+
+ul li::marker {
+  color: var(--text-muted);
+}
+
+ol li::marker {
+  color: var(--text-secondary);
+}
+
+/* TASK LISTS */
+.task-list-item {
+  list-style: none;
+  margin-left: -1.5em;
+}
+
+.task-list-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-right: 0.5em;
+  border-radius: 3px;
+  border: 2px solid var(--border-color);
+  background: white;
+  position: relative;
+  top: 2px;
+}
+
+.task-list-item input[type="checkbox"]:checked {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+/* BLOCKQUOTES */
+blockquote {
+  margin: 1em 0;
+  padding: 3px 0 3px 14px;
+  border-left: 3px solid var(--text-primary);
+  color: var(--text-primary);
+}
+
+/* HORIZONTAL RULES */
+hr {
+  margin: 2em 0;
+  border: none;
+  border-top: 1px solid var(--border-color);
+}
+
+/* TABLES */
+table {
+  width: 100%;
+  margin: 1em 0;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 0.5em;
+  text-align: left;
+  font-weight: 600;
+  background: var(--notion-bg-gray);
+  border: 1px solid var(--border-color);
+}
+
+td {
+  padding: 0.5em;
+  border: 1px solid var(--border-color);
+}
+
+/* CODE */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.2em 0.4em;
+  background: var(--notion-bg-gray);
+  color: var(--accent-red);
+  border-radius: 3px;
+}
+
+/* CODE BLOCKS */
+.md-fences {
+  margin: 1em 0;
+  padding: 1em;
+  padding-top: 2.5em;
+  background: var(--notion-bg-gray);
+  border-radius: 8px;
+  font-size: 0.85em;
+  line-height: 1.5;
+  position: relative;
+}
+
+.md-fences::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-blue) 50%, var(--accent-green) 100%);
+  border-radius: 8px 8px 0 0;
+  opacity: 0.1;
+}
+
+.md-fences::after {
+  content: "CODE";
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+pre code {
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0;
+}
+
+/* Syntax Highlighting */
+.cm-s-inner span.cm-comment { color: var(--text-muted); }
+.cm-s-inner span.cm-keyword { color: var(--accent-purple); font-weight: 600; }
+.cm-s-inner span.cm-string { color: var(--accent-green); }
+.cm-s-inner span.cm-number { color: var(--accent-orange); }
+.cm-s-inner span.cm-property { color: var(--accent-blue); }
+.cm-s-inner span.cm-variable { color: var(--text-primary); }
+.cm-s-inner span.cm-def { color: var(--accent-pink); }
+.cm-s-inner span.cm-atom { color: var(--accent-orange); }
+.cm-s-inner span.cm-operator { color: var(--accent-purple); }
+.cm-s-inner span.cm-tag { color: var(--accent-red); }
+.cm-s-inner span.cm-attribute { color: var(--accent-yellow); }
+.cm-s-inner span.cm-bracket { color: var(--text-secondary); }
+
+/* MERMAID */
+.md-diagram-panel {
+  margin: 1em 0;
+  padding: 1em;
+  background: var(--notion-bg-gray);
+  border-radius: 8px;
+}
+
+.md-mermaid .node rect,
+.md-mermaid .node circle,
+.md-mermaid .node ellipse {
+  fill: var(--notion-bg-blue) !important;
+  stroke: var(--accent-blue) !important;
+  stroke-width: 2px !important;
+}
+
+.md-mermaid .label {
+  color: var(--text-primary) !important;
+}
+
+.md-mermaid .edgePath .path {
+  stroke: var(--accent-gray) !important;
+  stroke-width: 1px !important;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+  display: block;
+  margin: 1em auto;
+  border-radius: 4px;
+}
+
+/* HIGHLIGHT */
+mark {
+  background: var(--notion-bg-yellow);
+  color: var(--text-primary);
+  padding: 0 0.2em;
+  border-radius: 2px;
+}
+
+/* FOOTNOTES */
+.footnotes {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.875em;
+  color: var(--text-secondary);
+}
+
+/* SIDEBAR */
+#typora-sidebar {
+  background: var(--notion-bg-gray);
+  border-right: 1px solid var(--border-color);
+}
+
+.file-list-item {
+  padding: 0.5em 1em;
+  margin: 0.25em 0.5em;
+  border-radius: 6px;
+}
+
+.file-list-item:hover {
+  background: var(--notion-bg);
+}
+
+.file-list-item.active {
+  background: var(--notion-bg);
+  border-left: 3px solid var(--accent-blue);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
