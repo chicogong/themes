@@ -1,0 +1,406 @@
+@charset "UTF-8";
+
+/*** GitHub Theme for Typora ***/
+/*** Clean GitHub-inspired theme with familiar styling ***/
+
+/* VARIABLES */
+:root {
+  /* GitHub color palette */
+  --gh-white: #FFFFFF;
+  --gh-bg: #FFFFFF;
+  --gh-bg-secondary: #F6F8FA;
+  --gh-bg-tertiary: #F3F4F6;
+  
+  /* Text colors */
+  --gh-text-primary: #24292F;
+  --gh-text-secondary: #57606A;
+  --gh-text-tertiary: #6E7781;
+  --gh-text-link: #0969DA;
+  
+  /* Border colors */
+  --gh-border-default: #D0D7DE;
+  --gh-border-muted: #D8DEE4;
+  
+  /* Accent colors */
+  --gh-accent-blue: #0969DA;
+  --gh-accent-green: #1F883D;
+  --gh-accent-red: #CF222E;
+  --gh-accent-purple: #8250DF;
+  --gh-accent-orange: #FB8500;
+  
+  /* Code colors */
+  --gh-code-bg: #F6F8FA;
+  --gh-code-text: #0550AE;
+  
+  /* Fonts */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* BASE */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--gh-text-primary);
+  background-color: var(--gh-bg);
+}
+
+#write {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 45px;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  position: relative;
+  padding-left: 20px;
+}
+
+/* Colored vertical bars for headings */
+h1::before, h2::before, h3::before,
+h4::before, h5::before, h6::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 1px;
+}
+
+h1 {
+  padding-bottom: 0.3em;
+  font-size: 2em;
+  border-bottom: 1px solid var(--gh-border-muted);
+}
+
+h1::before {
+  background: var(--gh-accent-blue);
+  width: 4px;
+}
+
+h2 {
+  padding-bottom: 0.3em;
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--gh-border-muted);
+}
+
+h2::before {
+  background: var(--gh-accent-green);
+  width: 4px;
+}
+
+h3 {
+  font-size: 1.25em;
+}
+
+h3::before {
+  background: var(--gh-accent-purple);
+}
+
+h4 {
+  font-size: 1em;
+}
+
+h4::before {
+  background: var(--gh-accent-orange);
+}
+
+h5 {
+  font-size: 0.875em;
+}
+
+h5::before {
+  background: var(--gh-text-secondary);
+}
+
+h6 {
+  font-size: 0.85em;
+  color: var(--gh-text-secondary);
+}
+
+h6::before {
+  background: var(--gh-text-tertiary);
+}
+
+/* PARAGRAPHS */
+p {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* LINKS */
+a {
+  color: var(--gh-text-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* EMPHASIS */
+strong {
+  font-weight: 600;
+}
+
+/* LISTS */
+ul, ol {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-left: 2em;
+}
+
+ul ul, ol ol, ul ol, ol ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+li {
+  margin-top: 0.25em;
+}
+
+li > p {
+  margin-top: 16px;
+}
+
+/* TASK LISTS */
+.task-list-item {
+  list-style: none;
+  margin-left: -1.5em;
+}
+
+.task-list-item input[type="checkbox"] {
+  margin-right: 0.5em;
+  margin-top: 0.25em;
+  vertical-align: middle;
+}
+
+/* BLOCKQUOTES */
+blockquote {
+  margin: 0 0 16px 0;
+  padding: 0 1em;
+  color: var(--gh-text-secondary);
+  border-left: 4px solid var(--gh-border-default);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* HORIZONTAL RULES */
+hr {
+  height: 0.25em;
+  padding: 0;
+  margin: 24px 0;
+  background-color: var(--gh-border-default);
+  border: 0;
+}
+
+/* TABLES */
+table {
+  margin-bottom: 16px;
+  border-spacing: 0;
+  border-collapse: collapse;
+  width: 100%;
+  overflow: auto;
+}
+
+table th {
+  font-weight: 600;
+}
+
+table th, table td {
+  padding: 6px 13px;
+  border: 1px solid var(--gh-border-default);
+}
+
+table tr {
+  background-color: var(--gh-bg);
+  border-top: 1px solid var(--gh-border-muted);
+}
+
+table tr:nth-child(2n) {
+  background-color: var(--gh-bg-secondary);
+}
+
+/* CODE */
+code {
+  padding: 0.2em 0.4em;
+  margin: 0;
+  font-size: 85%;
+  white-space: break-spaces;
+  background-color: var(--gh-code-bg);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+}
+
+pre {
+  margin-bottom: 16px;
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: var(--gh-bg-secondary);
+  border-radius: 6px;
+}
+
+pre code {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  line-height: inherit;
+  word-wrap: normal;
+  background-color: transparent;
+  border: 0;
+}
+
+/* ENHANCED CODE BLOCKS */
+.md-fences {
+  margin-bottom: 16px;
+  padding: 16px;
+  padding-top: 36px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: var(--gh-bg-secondary);
+  border-radius: 6px;
+  border: 1px solid var(--gh-border-default);
+  position: relative;
+}
+
+.md-fences::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(to right, var(--gh-accent-blue), var(--gh-accent-purple));
+  border-radius: 6px 6px 0 0;
+}
+
+.md-fences::after {
+  content: "● ● ●";
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+/* Syntax Highlighting */
+.cm-s-inner span.cm-comment { color: #6A737D; }
+.cm-s-inner span.cm-keyword { color: #D73A49; }
+.cm-s-inner span.cm-string { color: #032F62; }
+.cm-s-inner span.cm-number { color: #005CC5; }
+.cm-s-inner span.cm-property { color: #6F42C1; }
+.cm-s-inner span.cm-variable { color: #E36209; }
+.cm-s-inner span.cm-def { color: #6F42C1; }
+.cm-s-inner span.cm-atom { color: #005CC5; }
+.cm-s-inner span.cm-operator { color: #D73A49; }
+.cm-s-inner span.cm-tag { color: #22863A; }
+.cm-s-inner span.cm-attribute { color: #6F42C1; }
+.cm-s-inner span.cm-bracket { color: #24292E; }
+
+/* MERMAID DIAGRAMS */
+.md-diagram-panel {
+  margin: 16px 0;
+  padding: 16px;
+  background-color: var(--gh-bg-secondary);
+  border: 1px solid var(--gh-border-default);
+  border-radius: 6px;
+}
+
+.md-mermaid .node rect,
+.md-mermaid .node circle,
+.md-mermaid .node ellipse,
+.md-mermaid .node polygon {
+  fill: var(--gh-bg-secondary) !important;
+  stroke: var(--gh-accent-blue) !important;
+  stroke-width: 2px !important;
+}
+
+.md-mermaid .label {
+  color: var(--gh-text-primary) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.md-mermaid .edgePath .path {
+  stroke: var(--gh-text-secondary) !important;
+  stroke-width: 1px !important;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+  box-sizing: content-box;
+  background-color: var(--gh-bg);
+}
+
+/* FOOTNOTES */
+.footnotes {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gh-border-default);
+  font-size: 14px;
+  color: var(--gh-text-secondary);
+}
+
+/* SIDEBAR */
+#typora-sidebar {
+  background-color: var(--gh-bg-secondary);
+  border-right: 1px solid var(--gh-border-default);
+}
+
+.file-list-item {
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin: 4px 8px;
+}
+
+.file-list-item:hover {
+  background-color: var(--gh-bg-tertiary);
+}
+
+.file-list-item.active {
+  background-color: var(--gh-bg);
+  border: 1px solid var(--gh-border-default);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gh-border-default);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gh-text-tertiary);
+}
