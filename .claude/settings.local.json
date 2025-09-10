@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "Read(/private/tmp/typora_plugin/**)",
+      "Bash(chmod:*)",
+      "Bash(bash:*)",
+      "Bash(/tmp/install_plugin.sh:*)"
     ],
     "deny": [],
     "ask": []
